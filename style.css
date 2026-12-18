@@ -1,0 +1,230 @@
+@font-face {
+  font-family: "DM Sans";
+  src: url("assets/dm-sans.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+}
+
+:root {
+  --paper: #f9f9f4;
+  --ink: #17181a;
+  --text: #47484c;
+  --blue: #2340e8;
+  --rule: #cacbc5;
+  background: var(--paper);
+  color: var(--ink);
+  scroll-padding-top: 1.5rem;
+}
+
+body {
+  width: min(86%, 1200px);
+  margin: auto;
+  font-family: "DM Sans", sans-serif;
+  letter-spacing: -.012em;
+}
+
+h1, h2, p { margin: 0; }
+
+a {
+  color: inherit;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: .7em;
+}
+
+svg {
+  width: 1.15em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+}
+
+a:hover, summary:hover, details[open] summary { color: var(--blue); }
+
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 5px;
+}
+
+header, nav, footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 550;
+}
+
+header {
+  padding: 1.65rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.name {
+  font-size: 1.85rem;
+  font-weight: 780;
+  letter-spacing: -.06em;
+}
+
+nav { gap: clamp(1.6rem, 3vw, 3rem); }
+
+.contact-link, .button {
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.contact-link {
+  padding: .7em 1.1em;
+  border: 1px solid;
+}
+
+.intro {
+  display: grid;
+  grid-template-columns: 53% 47%;
+  align-items: center;
+  padding: clamp(4rem, 6vw, 5.75rem) 0;
+}
+
+h1 {
+  font-size: clamp(2.6rem, 6.1vw, 5.35rem);
+  line-height: 1.075;
+  letter-spacing: -.053em;
+  font-weight: 650;
+}
+
+h1 span, summary span, .email { color: var(--blue); }
+
+p {
+  color: var(--text);
+  font-size: clamp(1.1rem, 1.46vw, 1.3rem);
+  line-height: 1.55;
+}
+
+.intro p {
+  max-width: 24em;
+  margin: 1.4em 0 1.65em;
+}
+
+.button {
+  background: var(--blue);
+  color: white;
+  font-size: 1.0625rem;
+  gap: 1.35em;
+  padding: .95em 1.35em;
+}
+
+.button:hover {
+  background: #1329b5;
+  color: white;
+}
+
+.intro img {
+  width: 103%;
+  height: auto;
+}
+
+.section, footer { border-top: 1px solid var(--rule); }
+
+.section {
+  display: grid;
+  grid-template-columns: 34% 66%;
+  padding: clamp(3rem, 5vw, 5rem) 0;
+}
+
+h2 {
+  font-size: clamp(2rem, 3.15vw, 2.875rem);
+  line-height: 1.1;
+  letter-spacing: -.055em;
+  font-weight: 620;
+}
+
+.courses {
+  --number: clamp(3rem, 5vw, 4.75rem);
+  margin: -1.25rem 0;
+}
+
+details + details { border-top: 1px solid var(--rule); }
+
+summary {
+  display: grid;
+  grid-template-columns: var(--number) 1fr auto;
+  align-items: center;
+  padding: 1.65rem 0;
+  cursor: pointer;
+  list-style: none;
+  font-size: clamp(1.375rem, 2.1vw, 1.9rem);
+  line-height: 1.2;
+  letter-spacing: -.04em;
+  font-weight: 550;
+}
+
+summary::-webkit-details-marker { display: none; }
+
+summary span {
+  font: 500 1rem ui-monospace, monospace;
+  letter-spacing: 0;
+}
+
+summary::after {
+  content: "";
+  width: .8em;
+  aspect-ratio: 1;
+  background:
+    linear-gradient(currentColor 0 0) center / 100% 2px no-repeat,
+    linear-gradient(currentColor 0 0) center / 2px 100% no-repeat;
+  margin-left: .75em;
+}
+
+details[open] summary::after { background-size: 100% 2px, 0 0; }
+
+details p {
+  margin: -.5rem 2rem 1.75rem var(--number);
+  font-size: 1.125rem;
+}
+
+.email {
+  margin-top: .6em;
+  font-size: clamp(1.25rem, 2.6vw, 2.25rem);
+  font-weight: 570;
+  letter-spacing: -.04em;
+  gap: .4em;
+}
+
+.email:hover { text-decoration: underline; }
+
+footer {
+  color: var(--text);
+  padding: 2rem 0;
+  font-size: .9375rem;
+}
+
+@media (max-width: 760px) {
+  body { width: 88%; }
+  header { padding: 1.25rem 0; }
+  .name { font-size: 1.5rem; }
+  nav { font-size: .9rem; }
+  .intro, .section { grid-template-columns: 1fr; }
+  .intro { padding: 3.5rem 0 2.25rem; gap: 2rem; }
+  h1 { font-size: clamp(2rem, 12vw, 4.5rem); }
+  .intro p { margin: 1.2em 0 1.45em; }
+  .button { font-size: 1rem; }
+  .intro img { width: min(100%, 440px); justify-self: center; }
+  .section { gap: 1.5rem; padding: 2.5rem 0; }
+  .courses { --number: 2.35rem; margin: -.6rem 0 -1rem; }
+  summary { font-size: 1.25rem; padding: 1.25rem 0; }
+  summary span, footer { font-size: .875rem; }
+  details p { font-size: 1rem; margin-right: 0; }
+}
+
+@media (max-width: 560px) {
+  nav a:not(.contact-link) { display: none; }
+  .contact-link { padding: .65em .8em; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root { scroll-behavior: smooth; }
+  .intro img { animation: print .55s ease-out; }
+  a, summary { transition: color .18s, background-color .18s; }
+  @keyframes print {
+    from { opacity: 0; transform: translateY(10px); }
+  }
+}
