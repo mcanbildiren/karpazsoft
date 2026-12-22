@@ -313,11 +313,31 @@ footer {
   .name { font-size: 1.5rem; }
   nav { font-size: .9rem; }
   .intro, .section { grid-template-columns: 1fr; }
-  .intro { padding: 3.5rem 0 2.25rem; gap: 2rem; }
+  .intro {
+    padding: clamp(1rem, 3svh, 2rem) 0 2.25rem;
+    gap: 1.35rem;
+    text-align: center;
+  }
   h1 { font-size: clamp(2rem, 12vw, 4.5rem); }
-  .intro p { margin: 1.2em 0 1.45em; }
-  .button { font-size: 1rem; }
-  .computer { width: min(100%, 440px); justify-self: center; }
+  .intro p {
+    font-size: 1.0625rem;
+    line-height: 1.5;
+    margin: 1em auto 1.4em;
+    text-wrap: balance;
+  }
+  .button {
+    box-sizing: border-box;
+    width: min(100%, 24rem);
+    font-size: 1rem;
+    justify-content: center;
+    gap: 1em;
+    padding: .85em 1em;
+  }
+  .computer {
+    grid-row: 1;
+    justify-self: center;
+    width: min(72%, clamp(9rem, 60svh - 12rem, 17rem));
+  }
   .section { gap: 1.5rem; padding: 2.5rem 0; }
   .team, .technologies { margin-top: 1rem; }
   .team { grid-template-columns: 1fr; gap: 2.5rem; }
@@ -332,6 +352,12 @@ footer {
   header { position: relative; flex-direction: column; align-items: start; gap: 1.5rem; }
   nav { width: 100%; gap: .5rem; }
   .contact-link { position: absolute; top: 1rem; right: 0; padding: .65em .8em; }
+}
+
+@media (max-width: 640px) and (max-height: 720px) {
+  .intro { gap: 1rem; }
+  h1 { font-size: clamp(2rem, 11vw, 2.625rem); }
+  .intro p { font-size: 1rem; margin: .8em auto 1em; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
